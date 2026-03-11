@@ -86,6 +86,21 @@
             return controllo;
 
         }
+
+        static int[,] Copia(int[,] m)
+        {
+            int[,] m2 = new int[m.GetLength(0), m.GetLength(1)];
+
+            for (int i = 0; i < m2.GetLength(0); i++)
+            {
+                for (int j = 0; j < m2.GetLength(1); j++)
+                {
+                    m2[i, j] = m[i, j];
+                }
+            }
+
+            return m2;
+        }
         static void Main(string[] args)
         {
             Console.WriteLine("Es 1");
@@ -128,6 +143,19 @@
             }
 
             Console.WriteLine("Es 6");
+
+            int[,] matriceCopia = Copia(matrice);
+
+            for (int i = 0; i < matriceCopia.GetLength(0); i++)
+            {
+                for (int j = 0; j < matriceCopia.GetLength(1); j++)
+                {
+                    Console.Write("[" + matriceCopia[i, j] + "]");
+                }
+                Console.WriteLine();
+            }
+
+
         }
     }
 }
